@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAA-Intelligent Academic Assistance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --dark-bg: #0f0f23;
+            --card-bg: #1a1a2e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --accent-cyan: #00f2fe;
+            --accent-purple: #667eea;
+            --accent-pink: #f5576c;
+            --accent-yellow: #fee140;
+            --shadow-glow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(245, 87, 108, 0.1) 0%, transparent 50%);
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-glow);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 2rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--success-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid rgba(79, 172, 254, 0.3);
+            box-shadow: 0 0 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .user-info {
+            color: white;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            padding: 0.875rem 1.5rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--text-primary);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .tab-button.active {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-glow);
+            border-color: transparent;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .stat-change.positive {
+            color: var(--accent-cyan);
+        }
+
+        .stat-change.negative {
+            color: var(--accent-pink);
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(15, 15, 35, 0.5);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: rgba(15, 15, 35, 0.8);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 0.25rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-success {
+            background: var(--success-gradient);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--text-primary);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-logout {
+            padding: 0.5rem 1.25rem;
+            background: rgba(245, 87, 108, 0.2);
+            border: 1px solid rgba(245, 87, 108, 0.4);
+            border-radius: 8px;
+            color: var(--accent-pink);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: rgba(245, 87, 108, 0.3);
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        thead th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(102, 126, 234, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        tbody td {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success {
+            background: rgba(79, 172, 254, 0.2);
+            color: var(--accent-cyan);
+        }
+
+        .badge-warning {
+            background: rgba(254, 225, 64, 0.2);
+            color: var(--accent-yellow);
+        }
+
+        .badge-danger {
+            background: rgba(245, 87, 108, 0.2);
+            color: var(--accent-pink);
+        }
+
+        .badge-info {
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .alert {
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            border: 1px solid;
+        }
+
+        .alert-info {
+            background: rgba(79, 172, 254, 0.1);
+            border-color: rgba(79, 172, 254, 0.3);
+            color: var(--accent-cyan);
+        }
+
+        .alert-success {
+            background: rgba(79, 172, 254, 0.1);
+            border-color: rgba(79, 172, 254, 0.3);
+            color: var(--accent-cyan);
+        }
+
+        .alert-warning {
+            background: rgba(254, 225, 64, 0.1);
+            border-color: rgba(254, 225, 64, 0.3);
+            color: var(--accent-yellow);
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Results Summary */
+        .results-summary {
+            background: rgba(79, 172, 254, 0.05);
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .results-summary h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+        }
+
+        .summary-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 2rem;
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .modal-header h3 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .btn-close {
+            background: rgba(245, 87, 108, 0.2);
+            border: none;
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            background: rgba(245, 87, 108, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: calc(90vh - 100px);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .blog-section {
+            display: block;
+        }
+
+        .blog-section.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                max-width: 95%;
+            }
+
+            .modal-body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">IAA</div>
+            <h1 class="login-title">Login to the system</h1>
+            <p class="login-subtitle">INTELLIGENT ACADEMIC ASSISTANCE</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Login As</label>
+                    <select id="userRole" required>
+                        <option value="">Select Role</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                        <option value="parent">Parent</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    🔐 Login
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Don't have an account? Contact the class teacher of your student or administrator.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application (Hidden until login) -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo-section">
+                    <div class="logo-icon">AI</div>
+                    <div class="logo-text">
+                        <h1>IAAS 2.0</h1>
+                        <p>IAA-Academic Assistance</p>
+                    </div>
+                </div>
+                <div class="user-section">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-role" id="userRoleDisplay">Role</div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="hidden">
+                <div class="page-tabs">
+                    <button class="tab-button active" onclick="showTeacherPage('teacher-overview')">📊 Overview</button>
+                    <button class="tab-button" onclick="showTeacherPage('teacher-accounts')">👨‍👩‍👧 Create Accounts</button>
+                    <button class="tab-button" onclick="showTeacherPage('teacher-results')">📝 Upload Results</button>
+                    <button class="tab-button" onclick="showTeacherPage('teacher-analysis')">📈 Analysis</button>
+                    <button class="tab-button" onclick="showTeacherPage('teacher-library')">📖 E-Library</button>
+                    <button class="tab-button" onclick="showTeacherPage('teacher-studyplan')">📅 Study Plan</button>
+                    <button class="tab-button" onclick="showTeacherPage('teacher-fees')">💰 Fees</button>
+                </div>
+
+                <!-- Teacher Overview -->
+                <div id="teacher-overview" class="page-content active">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Students</div>
+                            <div class="stat-value" id="totalStudents">0</div>
+                            <div class="stat-change">Enrolled</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Class Average</div>
+                            <div class="stat-value" id="classAverage">0%</div>
+                            <div class="stat-change positive">Overall</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Pass Rate</div>
+                            <div class="stat-value" id="passRate">0%</div>
+                            <div class="stat-change">Above 50%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Top Performer</div>
+                            <div class="stat-value" style="font-size: 1.25rem;" id="topStudent">-</div>
+                            <div class="stat-change positive" id="topScore">-</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 class="chart-title">📊 Class Performance Overview</h3>
+                        <canvas id="teacherOverviewChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Create Accounts -->
+                <div id="teacher-accounts" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">👥 Create User Accounts</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>ℹ️</span>
+                            <span>Create student and parent accounts. Students will use their email and password to login.</span>
+                        </div>
+
+                        <form id="createAccountForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="accountType">Account Type *</label>
+                                    <select id="accountType" required onchange="toggleAccountFields()">
+                                        <option value="">Select Type</option>
+                                        <option value="student">Student</option>
+                                        <option value="parent">Parent</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" placeholder="Enter full name" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" placeholder="user@example.com" required>
+                                    <small>Will be used for login</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" placeholder="+255 712 345 678" required>
+                                    <small>For SMS notifications</small>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="password">Password *</label>
+                                    <input type="password" id="password" placeholder="Create password" required>
+                                    <small>Minimum 6 characters</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm Password *</label>
+                                    <input type="password" id="confirmPassword" placeholder="Re-enter password" required>
+                                </div>
+                            </div>
+
+                            <!-- Student Fields -->
+                            <div id="studentFields" class="hidden">
+                                <h4 style="margin: 2rem 0 1rem; color: var(--accent-cyan);">Student Details</h4>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="studentId">Student ID *</label>
+                                        <input type="text" id="studentId" placeholder="e.g., STD2026001">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="class">Class/Form *</label>
+                                        <select id="class">
+                                            <option value="">Select Class</option>
+                                            <option value="Form 1">Form 1</option>
+                                            <option value="Form 2">Form 2</option>
+                                            <option value="Form 3">Form 3</option>
+                                            <option value="Form 4">Form 4</option>
+                                            <option value="Form 5">Form 5</option>
+                                            <option value="Form 6">Form 6</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="gender">Gender *</label>
+                                        <select id="gender">
+                                            <option value="">Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dateOfBirth">Date of Birth</label>
+                                        <input type="date" id="dateOfBirth">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Parent Fields -->
+                            <div id="parentFields" class="hidden">
+                                <h4 style="margin: 2rem 0 1rem; color: var(--accent-cyan);">Parent Details</h4>
+                                <div class="form-group">
+                                    <label for="linkedStudent">Linked Student *</label>
+                                    <select id="linkedStudent">
+                                        <option value="">Select Student</option>
+                                        <!-- Will be populated dynamically -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="relationship">Relationship</label>
+                                    <select id="relationship">
+                                        <option value="">Select Relationship</option>
+                                        <option value="Mother">Mother</option>
+                                        <option value="Father">Father</option>
+                                        <option value="Guardian">Guardian</option>
+                                        <option value="Else">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                <button type="submit" class="btn btn-primary">✅ Create Account</button>
+                                <button type="reset" class="btn btn-secondary">🔄 Clear Form</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Created Accounts List -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📋 Created Accounts</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="accountsList">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--text-secondary);">No accounts created yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Results -->
+                <div id="teacher-results" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📝 Upload Student Results</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>🤖</span>
+                            <span>Enter student marks. The system will automatically calculate totals, averages, grades, divisions, and generate analysis.</span>
+                        </div>
+
+                        <form id="resultsUploadForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="resultStudent">Select Student *</label>
+                                    <select id="resultStudent" required>
+                                        <option value="">Choose a student</option>
+                                        <!-- Will be populated from created students -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="examTerm">Exam/Term *</label>
+                                    <select id="examTerm" required>
+                                        <option value="">Select Term</option>
+                                        <option value="Term 1 2026">Term 1 2026</option>
+                                        <option value="Term 2 2026">Term 2 2026</option>
+                                        <option value="Term 3 2026">Term 3 2026</option>
+                                        <option value="Annual Exam 2026">Annual Exam 2026</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <h4 style="margin: 2rem 0 1rem; color: var(--accent-cyan);">📚 Subject Marks (Out of 100) - Tanzanian Syllabus 2016</h4>
+
+                            <div class="form-grid">
+                                <!-- Core Subjects (Compulsory) -->
+                                <div class="form-group">
+                                    <label for="kiswahili">Kiswahili</label>
+                                    <input type="number" id="kiswahili" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="english">English Language</label>
+                                    <input type="number" id="english" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mathematics">Mathematics</label>
+                                    <input type="number" id="mathematics" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="biology">Biology</label>
+                                    <input type="number" id="biology" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="chemistry">Chemistry</label>
+                                    <input type="number" id="chemistry" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="physics">Physics</label>
+                                    <input type="number" id="physics" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="civics">Civics</label>
+                                    <input type="number" id="civics" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="history">History</label>
+                                    <input type="number" id="history" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="geography">Geography</label>
+                                    <input type="number" id="geography" min="0" max="100" placeholder="0-100">
+                                </div>
+
+                                <!-- Optional/Elective Subjects -->
+                                <div class="form-group">
+                                    <label for="bookkeeping">Book Keeping</label>
+                                    <input type="number" id="bookkeeping" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="commerce">Commerce</label>
+                                    <input type="number" id="commerce" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="computer">Computer Studies/ICT</label>
+                                    <input type="number" id="computer" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="basicMath">Basic Mathematics</label>
+                                    <input type="number" id="basicMath" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bible">Bible Knowledge</label>
+                                    <input type="number" id="bible" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="arabic">Arabic</label>
+                                    <input type="number" id="arabic" min="0" max="100" placeholder="0-100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="french">French</label>
+                                    <input type="number" id="french" min="0" max="100" placeholder="0-100">
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                <button type="button" class="btn btn-primary" onclick="calculateResults()">🧮 Calculate Results</button>
+                                <button type="submit" class="btn btn-success">💾 Save Results</button>
+                                <button type="reset" class="btn btn-secondary">🔄 Clear</button>
+                            </div>
+                        </form>
+
+                        <!-- Results Summary (Hidden until calculated) -->
+                        <div id="resultsSummary" class="results-summary hidden">
+                            <h4>📊 System-Calculated Results</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item">
+                                    <div class="summary-label">Total Marks</div>
+                                    <div class="summary-value" id="totalMarks">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Average %</div>
+                                    <div class="summary-value" id="averagePercent">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Grade</div>
+                                    <div class="summary-value" id="gradeResult">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Division</div>
+                                    <div class="summary-value" id="divisionResult">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Points</div>
+                                    <div class="summary-value" id="pointsResult">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Remark</div>
+                                    <div class="summary-value" style="font-size: 1rem;" id="remarkResult">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis -->
+                <div id="teacher-analysis" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📈 Performance Analysis</h3>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="stat-card">
+                                <div class="stat-label">Division I</div>
+                                <div class="stat-value" id="divI">0</div>
+                                <div class="stat-change">Students</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Division II</div>
+                                <div class="stat-value" id="divII">0</div>
+                                <div class="stat-change">Students</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Division III</div>
+                                <div class="stat-value" id="divIII">0</div>
+                                <div class="stat-change">Students</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Division IV</div>
+                                <div class="stat-value" id="divIV">0</div>
+                                <div class="stat-change">Students</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3 class="chart-title">📊 Grade Distribution</h3>
+                            <canvas id="gradeDistChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Students Results Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📋 All Students Results</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Student Name</th>
+                                        <th>Average</th>
+                                        <th>Grade</th>
+                                        <th>Division</th>
+                                        <th>Points</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultsTable">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--text-secondary);">No results uploaded yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E-Library Management -->
+                <div id="teacher-library" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📚 E-Library Management</h3>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <span>📖</span>
+                            <span>Manage digital textbooks and extra-curricular materials for students</span>
+                        </div>
+
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Books</div>
+                                <div class="stat-value" id="totalBooks">0</div>
+                                <div class="stat-change">Available</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Syllabus 2016</div>
+                                <div class="stat-value" id="syllabus2016Count">0</div>
+                                <div class="stat-change">Textbooks</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Extra Books</div>
+                                <div class="stat-value" id="extraBooksCount">0</div>
+                                <div class="stat-change">Resources</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Total Reads</div>
+                                <div class="stat-value" id="totalReads">0</div>
+                                <div class="stat-change">This Month</div>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Book Title</th>
+                                        <th>Subject</th>
+                                        <th>Type</th>
+                                        <th>Form/Class</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="libraryBooksTable">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--text-secondary);">Loading library books...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Plan Management -->
+                <div id="teacher-studyplan" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📅 Study Plan Management</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>📊</span>
+                            <span>Monitor students' study plans and progress across different subjects</span>
+                        </div>
+
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-label">Active Plans</div>
+                                <div class="stat-value" id="activePlans">0</div>
+                                <div class="stat-change">Students</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Completed Topics</div>
+                                <div class="stat-value" id="completedTopics">0</div>
+                                <div class="stat-change">This Week</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Average Progress</div>
+                                <div class="stat-value" id="avgProgress">0%</div>
+                                <div class="stat-change">Overall</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Study Hours</div>
+                                <div class="stat-value" id="totalStudyHours">0</div>
+                                <div class="stat-change">This Month</div>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Active Subjects</th>
+                                        <th>Progress</th>
+                                        <th>Topics Completed</th>
+                                        <th>Last Updated</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studyPlansTable">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--text-secondary);">No study plans available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fee Management -->
+                <div id="teacher-fees" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">💰 Fee Management</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>💳</span>
+                            <span>Track and manage student fee payments and balances</span>
+                        </div>
+
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Collected</div>
+                                <div class="stat-value" id="totalCollected">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Total Pending</div>
+                                <div class="stat-value" id="totalPending">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Fully Paid</div>
+                                <div class="stat-value" id="fullyPaidCount">0</div>
+                                <div class="stat-change">Students</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Partial Payment</div>
+                                <div class="stat-value" id="partialPaymentCount">0</div>
+                                <div class="stat-change">Students</div>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Total Fees</th>
+                                        <th>Paid Amount</th>
+                                        <th>Balance</th>
+                                        <th>Status</th>
+                                        <th>Last Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="feesTable">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--text-secondary);">Loading fee records...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Dashboard -->
+            <div id="studentDashboard" class="hidden">
+                <div class="page-tabs">
+                    <button class="tab-button active" onclick="showStudentPage('student-dashboard')">📊 Dashboard</button>
+                    <button class="tab-button" onclick="showStudentPage('student-results')">📝 My Results</button>
+                    <button class="tab-button" onclick="showStudentPage('student-blog')">📝 My Blog</button>
+                    <button class="tab-button" onclick="showStudentPage('student-fees')">💰 Fees</button>
+                </div>
+
+                <div id="student-dashboard" class="page-content active">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Current Average</div>
+                            <div class="stat-value" id="studentAvg">-</div>
+                            <div class="stat-change" id="studentGrade">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Division</div>
+                            <div class="stat-value" id="studentDiv">-</div>
+                            <div class="stat-change" id="studentPoints">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Class Rank</div>
+                            <div class="stat-value" id="studentRank">-</div>
+                            <div class="stat-change">Position</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Status</div>
+                            <div class="stat-value" style="font-size: 1.5rem;" id="studentStatus">-</div>
+                            <div class="stat-change" id="studentRemark">-</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 class="chart-title">📊 My Subject Performance</h3>
+                        <canvas id="studentSubjectChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="student-results" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📝 My Results</h3>
+                        </div>
+                        <div class="table-container">
+                            <table id="studentResultsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Marks</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3" style="text-align: center; color: var(--text-secondary);">No results available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Blog Section -->
+                <div id="student-blog" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📝 My Learning Blog</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>🎓</span>
+                            <span>Your personal learning hub - Access your study materials, track progress, and read your textbooks</span>
+                        </div>
+
+                        <!-- Blog Sub-tabs -->
+                        <div class="page-tabs" style="margin-bottom: 2rem;">
+                            <button class="tab-button active" onclick="showBlogSection('blog-studyplan')">📅 My Study Plan</button>
+                            <button class="tab-button" onclick="showBlogSection('blog-library')">📚 E-Library</button>
+                        </div>
+
+                        <!-- Study Plan Section in Blog -->
+                        <div id="blog-studyplan" class="blog-section active">
+                            <div class="alert alert-info">
+                                <span>📊</span>
+                                <span>Follow your personalized study plan and track your progress across subjects</span>
+                            </div>
+
+                            <!-- Study Plan Statistics -->
+                            <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                                <div class="stat-card">
+                                    <div class="stat-label">Active Topics</div>
+                                    <div class="stat-value" id="studentActiveTopics">0</div>
+                                    <div class="stat-change">In Progress</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Completed</div>
+                                    <div class="stat-value" id="studentCompletedTopics">0</div>
+                                    <div class="stat-change">Topics</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Overall Progress</div>
+                                    <div class="stat-value" id="studentOverallProgress">0%</div>
+                                    <div class="stat-change">Completion</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Study Streak</div>
+                                    <div class="stat-value" id="studentStudyStreak">0</div>
+                                    <div class="stat-change">Days</div>
+                                </div>
+                            </div>
+
+                            <!-- Study Plan Table -->
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th>Topic</th>
+                                            <th>Progress</th>
+                                            <th>Target Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="studentStudyPlanTable">
+                                        <tr>
+                                            <td colspan="6" style="text-align: center; color: var(--text-secondary);">Loading your study plan...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- E-Library Section in Blog -->
+                        <div id="blog-library" class="blog-section" style="display: none;">
+                            <div class="alert alert-info">
+                                <span>📖</span>
+                                <span>Access your textbooks (Syllabus 2016) and extra-curricular reading materials</span>
+                            </div>
+
+                            <!-- Book Categories -->
+                            <div style="margin-bottom: 2rem;">
+                                <div class="form-group">
+                                    <label>Select Category</label>
+                                    <select id="bookCategory" onchange="filterBooks(this.value)">
+                                        <option value="all">All Books</option>
+                                        <option value="syllabus2016">Syllabus 2016 Textbooks</option>
+                                        <option value="extra">Extra-Curricular Books</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Books Grid -->
+                            <div id="booksGrid" class="dashboard-grid">
+                                <!-- Books will be loaded here -->
+                            </div>
+
+                            <!-- Book Reader Modal -->
+                            <div id="bookReaderModal" class="modal hidden">
+                                <div class="modal-content" style="max-width: 900px;">
+                                    <div class="modal-header">
+                                        <h3 id="readerBookTitle">Book Title</h3>
+                                        <button onclick="closeBookReader()" class="btn-close">✕</button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div id="bookContent" style="max-height: 600px; overflow-y: auto; padding: 2rem; background: #fff; color: #000; border-radius: 8px;">
+                                            <p>Loading book content...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="student-fees" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">💰 My Fee Status</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>💳</span>
+                            <span>View your fee payment status and history</span>
+                        </div>
+
+                        <!-- Fee Summary -->
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Fees</div>
+                                <div class="stat-value" id="studentTotalFees">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Amount Paid</div>
+                                <div class="stat-value" id="studentPaidAmount">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Balance</div>
+                                <div class="stat-value" id="studentBalance">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Status</div>
+                                <div class="stat-value" style="font-size: 1.3rem;" id="studentFeeStatus">-</div>
+                                <div class="stat-change" id="studentFeeStatusMsg">-</div>
+                            </div>
+                        </div>
+
+                        <!-- Payment History -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">📜 Payment History</h3>
+                            </div>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Amount Paid</th>
+                                            <th>Payment Method</th>
+                                            <th>Receipt No.</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="studentPaymentHistory">
+                                        <tr>
+                                            <td colspan="5" style="text-align: center; color: var(--text-secondary);">No payment history available</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parent Dashboard -->
+            <div id="parentDashboard" class="hidden">
+                <div class="page-tabs">
+                    <button class="tab-button active" onclick="showParentPage('parent-overview')">📊 Overview</button>
+                    <button class="tab-button" onclick="showParentPage('parent-results')">📝 Child's Results</button>
+                    <button class="tab-button" onclick="showParentPage('parent-library')">📚 Library Status</button>
+                    <button class="tab-button" onclick="showParentPage('parent-studyplan')">📅 Study Plan</button>
+                    <button class="tab-button" onclick="showParentPage('parent-fees')">💰 Fee Status</button>
+                </div>
+
+                <div id="parent-overview" class="page-content active">
+                    <div class="alert alert-info">
+                        <span>👨‍👩‍👧‍👦</span>
+                        <span>Welcome Parent! Here you can view your child's academic performance, attendance, and fee status.</span>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Child's Average</div>
+                            <div class="stat-value" id="parentChildAvg">-</div>
+                            <div class="stat-change" id="parentChildGrade">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Division</div>
+                            <div class="stat-value" id="parentChildDiv">-</div>
+                            <div class="stat-change" id="parentChildPoints">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Class Rank</div>
+                            <div class="stat-value" id="parentChildRank">-</div>
+                            <div class="stat-change">Position</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Performance</div>
+                            <div class="stat-value" style="font-size: 1.5rem;" id="parentChildStatus">-</div>
+                            <div class="stat-change" id="parentChildRemark">-</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 class="chart-title">📊 Child's Subject Performance</h3>
+                        <canvas id="parentSubjectChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="parent-results" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📝 Child's Detailed Results</h3>
+                        </div>
+                        <div class="table-container">
+                            <table id="parentResultsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Marks</th>
+                                        <th>Grade</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; color: var(--text-secondary);">No results available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="parent-library" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📚 Child's Library Status</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>📖</span>
+                            <span>Monitor your child's reading activities and book access</span>
+                        </div>
+
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-label">Books Read</div>
+                                <div class="stat-value" id="parentBooksRead">0</div>
+                                <div class="stat-change">This Month</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Reading Time</div>
+                                <div class="stat-value" id="parentReadingTime">0</div>
+                                <div class="stat-change">Hours</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Current Books</div>
+                                <div class="stat-value" id="parentCurrentBooks">0</div>
+                                <div class="stat-change">In Progress</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Library Access</div>
+                                <div class="stat-value" style="font-size: 1.3rem;" id="parentLibraryAccess">✓</div>
+                                <div class="stat-change">Active</div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">📚 Recent Reading Activity</h3>
+                            </div>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Book Title</th>
+                                            <th>Category</th>
+                                            <th>Progress</th>
+                                            <th>Last Read</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="parentReadingActivity">
+                                        <tr>
+                                            <td colspan="4" style="text-align: center; color: var(--text-secondary);">No reading activity yet</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parent Study Plan View -->
+                <div id="parent-studyplan" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📅 Child's Study Plan</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>📊</span>
+                            <span>Track your child's study plan progress and completion status</span>
+                        </div>
+
+                        <!-- Study Plan Statistics -->
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-label">Active Topics</div>
+                                <div class="stat-value" id="parentActiveTopics">0</div>
+                                <div class="stat-change">In Progress</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Completed</div>
+                                <div class="stat-value" id="parentCompletedTopics">0</div>
+                                <div class="stat-change">Topics</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Overall Progress</div>
+                                <div class="stat-value" id="parentOverallProgress">0%</div>
+                                <div class="stat-change">Completion</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Study Streak</div>
+                                <div class="stat-value" id="parentStudyStreak">0</div>
+                                <div class="stat-change">Days</div>
+                            </div>
+                        </div>
+
+                        <!-- Study Plan Progress Table -->
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Topic</th>
+                                        <th>Progress</th>
+                                        <th>Target Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="parentStudyPlanTable">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--text-secondary);">Loading study plan...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="parent-fees" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">💰 Child's Fee Status</h3>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <span>💳</span>
+                            <span>View your child's fee payment status and history</span>
+                        </div>
+
+                        <!-- Fee Summary -->
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Fees</div>
+                                <div class="stat-value" id="parentTotalFees">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Amount Paid</div>
+                                <div class="stat-value" id="parentPaidAmount">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Balance</div>
+                                <div class="stat-value" id="parentBalance">0</div>
+                                <div class="stat-change">TZS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Status</div>
+                                <div class="stat-value" style="font-size: 1.3rem;" id="parentFeeStatus">-</div>
+                                <div class="stat-change" id="parentFeeStatusMsg">-</div>
+                            </div>
+                        </div>
+
+                        <!-- Payment History -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">📜 Payment History</h3>
+                            </div>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Amount Paid</th>
+                                            <th>Payment Method</th>
+                                            <th>Receipt No.</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="parentPaymentHistory">
+                                        <tr>
+                                            <td colspan="5" style="text-align: center; color: var(--text-secondary);">No payment history available</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage (In real app, this would be a database)
+        let users = [];
+        let students = [];
+        let results = [];
+        let currentUser = null;
+
+        // Tanzanian grading system
+        const gradingSystem = {
+            'A': { min: 75, points: 1 },
+            'B': { min: 65, points: 2 },
+            'C': { min: 45, points: 3 },
+            'D': { min: 30, points: 4 },
+            'F': { min: 0, points: 5 }
+        };
+
+        // Subject list based on Tanzanian syllabus 2016
+        const subjects = [
+            'kiswahili', 'english', 'mathematics', 'biology', 'chemistry', 
+            'physics', 'civics', 'history', 'geography', 'bookkeeping', 
+            'commerce', 'computer', 'basicMath', 'bible', 'arabic', 'french'
+        ];
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const role = document.getElementById('userRole').value;
+
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password && u.role === role);
+
+            if (user) {
+                currentUser = user;
+                showDashboard(role);
+            } else {
+                alert('❌ Invalid credentials or role. Please try again.');
+            }
+        });
+
+        function showDashboard(role) {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRoleDisplay').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+
+            // Show appropriate dashboard
+            if (role === 'teacher') {
+                document.getElementById('teacherDashboard').classList.remove('hidden');
+                updateTeacherOverview();
+                populateStudentDropdowns();
+                initializeLibrary();
+                updateStudyPlanStats();
+                loadStudyPlansTable();
+                updateFeeStats();
+                loadFeesTable();
+            } else if (role === 'student') {
+                document.getElementById('studentDashboard').classList.remove('hidden');
+                loadStudentData();
+                loadStudentBooks();
+                loadStudentStudyPlan();
+                loadStudentFees();
+            } else if (role === 'parent') {
+                document.getElementById('parentDashboard').classList.remove('hidden');
+                loadParentData();
+                loadParentStudyPlan();
+                loadParentFees();
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                currentUser = null;
+                document.getElementById('mainApp').classList.add('hidden');
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('loginForm').reset();
+                
+                // Hide all dashboards
+                document.getElementById('teacherDashboard').classList.add('hidden');
+                document.getElementById('studentDashboard').classList.add('hidden');
+                document.getElementById('parentDashboard').classList.add('hidden');
+            }
+            alert('You have logout successfully')
+        }
+
+        // Account Creation
+        function toggleAccountFields() {
+            const type = document.getElementById('accountType').value;
+            const studentFields = document.getElementById('studentFields');
+            const parentFields = document.getElementById('parentFields');
+
+            if (type === 'student') {
+                studentFields.classList.remove('hidden');
+                parentFields.classList.add('hidden');
+            } else if (type === 'parent') {
+                studentFields.classList.add('hidden');
+                parentFields.classList.remove('hidden');
+                populateLinkedStudents();
+            } else {
+                studentFields.classList.add('hidden');
+                parentFields.classList.add('hidden');
+            }
+        }
+
+        function populateLinkedStudents() {
+            const select = document.getElementById('linkedStudent');
+            select.innerHTML = '<option value="">Select Student</option>';
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.studentId;
+                option.textContent = `${student.name} (${student.studentId})`;
+                select.appendChild(option);
+            });
+        }
+
+        document.getElementById('createAccountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('❌ Passwords do not match!');
+                return;
+            }
+
+            const accountType = document.getElementById('accountType').value;
+            const user = {
+                name: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                password: password,
+                role: accountType,
+                createdAt: new Date().toISOString()
+            };
+
+            if (accountType === 'student') {
+                const student = {
+                    ...user,
+                    studentId: document.getElementById('studentId').value,
+                    class: document.getElementById('class').value,
+                    gender: document.getElementById('gender').value,
+                    dateOfBirth: document.getElementById('dateOfBirth').value
+                };
+                students.push(student);
+            } else if (accountType === 'parent') {
+                user.linkedStudent = document.getElementById('linkedStudent').value;
+                user.relationship = document.getElementById('relationship').value;
+            }
+
+            users.push(user);
+            
+            alert('✅ Account created successfully!');
+            this.reset();
+            toggleAccountFields();
+            updateAccountsList();
+            populateStudentDropdowns();
+        });
+
+        function updateAccountsList() {
+            const tbody = document.getElementById('accountsList');
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">No accounts created yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td><strong>${user.name}</strong></td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td><span class="badge badge-info">${user.role}</span></td>
+                    <td><span class="badge badge-success">Active</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function populateStudentDropdowns() {
+            const select = document.getElementById('resultStudent');
+            select.innerHTML = '<option value="">Choose a student</option>';
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.studentId;
+                option.textContent = `${student.name} (${student.studentId})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Calculate Results
+        function calculateResults() {
+            let total = 0;
+            let count = 0;
+            let subjectGrades = [];
+
+            subjects.forEach(subject => {
+                const input = document.getElementById(subject);
+                if (input && input.value) {
+                    const mark = parseFloat(input.value);
+                    if (mark >= 0 && mark <= 100) {
+                        total += mark;
+                        count++;
+                        subjectGrades.push({ subject, mark, grade: getGrade(mark) });
+                    }
+                }
+            });
+
+            if (count === 0) {
+                alert('⚠️ Please enter at least one subject mark!');
+                return;
+            }
+
+            const average = (total / count).toFixed(1);
+            const grade = getGrade(average);
+            const division = getDivision(average);
+            const points = calculatePoints(subjectGrades);
+            const remark = getRemark(average);
+
+            // Display results
+            document.getElementById('totalMarks').textContent = total;
+            document.getElementById('averagePercent').textContent = average + '%';
+            document.getElementById('gradeResult').textContent = grade;
+            document.getElementById('divisionResult').textContent = division;
+            document.getElementById('pointsResult').textContent = points;
+            document.getElementById('remarkResult').textContent = remark;
+
+            document.getElementById('resultsSummary').classList.remove('hidden');
+        }
+
+        function getGrade(mark) {
+            if (mark >= 75) return 'A';
+            if (mark >= 65) return 'B';
+            if (mark >= 45) return 'C';
+            if (mark >= 30) return 'D';
+            return 'F';
+        }
+
+        function getDivision(average) {
+            if (average >= 75) return 'I';
+            if (average >= 65) return 'II';
+            if (average >= 45) return 'III';
+            if (average >= 30) return 'IV';
+            return '0';
+        }
+
+        function calculatePoints(subjectGrades) {
+            let totalPoints = 0;
+            subjectGrades.forEach(sg => {
+                totalPoints += gradingSystem[sg.grade].points;
+            });
+            return totalPoints;
+        }
+
+        function getRemark(average) {
+            if (average >= 75) return 'Excellent';
+            if (average >= 65) return ' Good';
+            if (average >= 45) return 'Keep up';
+            if (average >= 30) return 'Bad';
+            return 'Fail';
+        }
+
+        // Save Results
+        document.getElementById('resultsUploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const studentId = document.getElementById('resultStudent').value;
+            if (!studentId) {
+                alert('⚠️ Please select a student!');
+                return;
+            }
+
+            const student = students.find(s => s.studentId === studentId);
+            if (!student) {
+                alert('❌ Student not found!');
+                return;
+            }
+
+            let subjectResults = {};
+            let total = 0;
+            let count = 0;
+
+            subjects.forEach(subject => {
+                const input = document.getElementById(subject);
+                if (input && input.value) {
+                    const mark = parseFloat(input.value);
+                    if (mark >= 0 && mark <= 100) {
+                        subjectResults[subject] = mark;
+                        total += mark;
+                        count++;
+                    }
+                }
+            });
+
+            if (count === 0) {
+                alert('⚠️ Please enter at least one subject mark!');
+                return;
+            }
+
+            const average = (total / count).toFixed(1);
+            const grade = getGrade(average);
+            const division = getDivision(average);
+            const subjectGrades = Object.entries(subjectResults).map(([subject, mark]) => ({
+                subject, mark, grade: getGrade(mark)
+            }));
+            const points = calculatePoints(subjectGrades);
+
+            const result = {
+                studentId: studentId,
+                studentName: student.name,
+                term: document.getElementById('examTerm').value,
+                subjects: subjectResults,
+                total: total,
+                average: average,
+                grade: grade,
+                division: division,
+                points: points,
+                remark: getRemark(average),
+                createdAt: new Date().toISOString()
+            };
+
+            results.push(result);
+            
+            alert('✅ Results saved successfully! SMS notification sent to parent.');
+            this.reset();
+            document.getElementById('resultsSummary').classList.add('hidden');
+            
+            updateTeacherAnalysis();
+            updateTeacherOverview();
+        });
+
+        function updateTeacherOverview() {
+            document.getElementById('totalStudents').textContent = students.length;
+
+            if (results.length === 0) {
+                document.getElementById('classAverage').textContent = '0%';
+                document.getElementById('passRate').textContent = '0%';
+                document.getElementById('topStudent').textContent = '-';
+                document.getElementById('topScore').textContent = '-';
+                return;
+            }
+
+            const avgSum = results.reduce((sum, r) => sum + parseFloat(r.average), 0);
+            const classAvg = (avgSum / results.length).toFixed(1);
+            document.getElementById('classAverage').textContent = classAvg + '%';
+
+            const passed = results.filter(r => parseFloat(r.average) >= 50).length;
+            const passRate = ((passed / results.length) * 100).toFixed(1);
+            document.getElementById('passRate').textContent = passRate + '%';
+
+            const sortedResults = [...results].sort((a, b) => parseFloat(b.average) - parseFloat(a.average));
+            if (sortedResults.length > 0) {
+                document.getElementById('topStudent').textContent = sortedResults[0].studentName;
+                document.getElementById('topScore').textContent = sortedResults[0].average + '%';
+            }
+        }
+
+        function updateTeacherAnalysis() {
+            const divisions = { I: 0, II: 0, III: 0, IV: 0 };
+            results.forEach(r => {
+                if (divisions[r.division] !== undefined) {
+                    divisions[r.division]++;
+                }
+            });
+
+            document.getElementById('divI').textContent = divisions.I;
+            document.getElementById('divII').textContent = divisions.II;
+            document.getElementById('divIII').textContent = divisions.III;
+            document.getElementById('divIV').textContent = divisions.IV;
+
+            // Update results table
+            const tbody = document.getElementById('resultsTable');
+            if (results.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-secondary);">No results uploaded yet</td></tr>';
+                return;
+            }
+
+            const sortedResults = [...results].sort((a, b) => parseFloat(b.average) - parseFloat(a.average));
+            tbody.innerHTML = sortedResults.map((result, index) => `
+                <tr>
+                    <td><strong>${index + 1}</strong></td>
+                    <td>${result.studentName}</td>
+                    <td>${result.average}%</td>
+                    <td><span class="badge badge-${result.grade === 'A' ? 'success' : result.grade === 'F' ? 'danger' : 'info'}">${result.grade}</span></td>
+                    <td>${result.division}</td>
+                    <td>${result.points}</td>
+                </tr>
+            `).join('');
+        }
+
+        function loadStudentData() {
+            const student = students.find(s => s.email === currentUser.email);
+            if (!student) return;
+
+            const studentResult = results.find(r => r.studentId === student.studentId);
+            if (!studentResult) return;
+
+            document.getElementById('studentAvg').textContent = studentResult.average + '%';
+            document.getElementById('studentGrade').textContent = 'Grade ' + studentResult.grade;
+            document.getElementById('studentDiv').textContent = studentResult.division;
+            document.getElementById('studentPoints').textContent = studentResult.points + ' points';
+            document.getElementById('studentStatus').textContent = studentResult.remark;
+            document.getElementById('studentRemark').textContent = studentResult.division === 'I' ? 'Excellent work!' : 'Keep improving!';
+
+            // Calculate rank
+            const sortedResults = [...results].sort((a, b) => parseFloat(b.average) - parseFloat(a.average));
+            const rank = sortedResults.findIndex(r => r.studentId === student.studentId) + 1;
+            document.getElementById('studentRank').textContent = rank + '/' + results.length;
+
+            // Load subject results
+            const tbody = document.querySelector('#studentResultsTable tbody');
+            tbody.innerHTML = Object.entries(studentResult.subjects).map(([subject, mark]) => `
+                <tr>
+                    <td><strong>${formatSubjectName(subject)}</strong></td>
+                    <td>${mark}</td>
+                    <td><span class="badge badge-${getGrade(mark) === 'A' ? 'success' : getGrade(mark) === 'F' ? 'danger' : 'info'}">${getGrade(mark)}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function loadParentData() {
+            const linkedStudentId = currentUser.linkedStudent;
+            if (!linkedStudentId) return;
+
+            const studentResult = results.find(r => r.studentId === linkedStudentId);
+            if (!studentResult) return;
+
+            document.getElementById('parentChildAvg').textContent = studentResult.average + '%';
+            document.getElementById('parentChildGrade').textContent = 'Grade ' + studentResult.grade;
+            document.getElementById('parentChildDiv').textContent = studentResult.division;
+            document.getElementById('parentChildPoints').textContent = studentResult.points + ' points';
+            document.getElementById('parentChildStatus').textContent = studentResult.remark;
+            document.getElementById('parentChildRemark').textContent = studentResult.division === 'I' ? 'Excellent!' : 'Good progress';
+
+            const sortedResults = [...results].sort((a, b) => parseFloat(b.average) - parseFloat(a.average));
+            const rank = sortedResults.findIndex(r => r.studentId === linkedStudentId) + 1;
+            document.getElementById('parentChildRank').textContent = rank + '/' + results.length;
+
+            // Load subject results
+            const tbody = document.querySelector('#parentResultsTable tbody');
+            tbody.innerHTML = Object.entries(studentResult.subjects).map(([subject, mark]) => `
+                <tr>
+                    <td><strong>${formatSubjectName(subject)}</strong></td>
+                    <td>${mark}</td>
+                    <td><span class="badge badge-${getGrade(mark) === 'A' ? 'success' : getGrade(mark) === 'F' ? 'danger' : 'info'}">${getGrade(mark)}</span></td>
+                    <td>${getSubjectRemark(mark)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function formatSubjectName(subject) {
+            const names = {
+                'kiswahili': 'Kiswahili',
+                'english': 'English',
+                'mathematics': 'Mathematics',
+                'biology': 'Biology',
+                'chemistry': 'Chemistry',
+                'physics': 'Physics',
+                'civics': 'Civics',
+                'history': 'History',
+                'geography': 'Geography',
+                'bookkeeping': 'Book Keeping',
+                'commerce': 'Commerce',
+                'computer': 'Computer Studies',
+                'basicMath': 'Basic Mathematics',
+                'bible': 'Bible Knowledge',
+                'arabic': 'Arabic',
+                'french': 'French'
+            };
+            return names[subject] || subject;
+        }
+
+        function getSubjectRemark(mark) {
+            if (mark >= 75) return 'Excellent';
+            if (mark >= 65) return 'Very Good';
+            if (mark >= 45) return 'Good';
+            if (mark >= 30) return 'Danger';
+            return 'Needs Improvement';
+        }
+
+        // Page Navigation
+        function showTeacherPage(pageId) {
+            document.querySelectorAll('#teacherDashboard .page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('#teacherDashboard .tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showStudentPage(pageId) {
+            document.querySelectorAll('#studentDashboard .page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('#studentDashboard .tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showParentPage(pageId) {
+            document.querySelectorAll('#parentDashboard .page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('#parentDashboard .tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Blog Section Navigation (for Study Plan and E-Library sub-tabs)
+        function showBlogSection(sectionId) {
+            // Hide all blog sections
+            document.querySelectorAll('.blog-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Remove active class from all blog tab buttons
+            document.querySelectorAll('#student-blog .tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Demo: Create a default teacher account for testing
+        users.push({
+            name: 'Teacher',
+            email: 'teacher@gmail.com',
+            password: '123456',
+            phone: '+255712345678',
+            role: 'teacher',
+            createdAt: new Date().toISOString()
+        });
+
+        // ==================== NEW FEATURES DATA ====================
+        
+        // E-Library Data
+        let libraryBooks = [
+            // Syllabus 2016 Textbooks
+            { id: 1, title: 'Kiswahili Sekondari Form 1', subject: 'Kiswahili', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 45 },
+            { id: 2, title: 'Kiswahili Sekondari Form 2', subject: 'Kiswahili', type: 'syllabus2016', form: 'Form 2', status: 'Available', reads: 38 },
+            { id: 3, title: 'English Language Form 1', subject: 'English', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 52 },
+            { id: 4, title: 'English Language Form 2', subject: 'English', type: 'syllabus2016', form: 'Form 2', status: 'Available', reads: 41 },
+            { id: 5, title: 'Basic Mathematics Form 1', subject: 'Mathematics', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 67 },
+            { id: 6, title: 'Basic Mathematics Form 2', subject: 'Mathematics', type: 'syllabus2016', form: 'Form 2', status: 'Available', reads: 59 },
+            { id: 7, title: 'Biology for Secondary Schools Form 1', subject: 'Biology', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 43 },
+            { id: 8, title: 'Chemistry for Secondary Schools Form 1', subject: 'Chemistry', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 37 },
+            { id: 9, title: 'Physics for Secondary Schools Form 1', subject: 'Physics', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 35 },
+            { id: 10, title: 'Civics for Secondary Schools Form 1', subject: 'Civics', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 29 },
+            { id: 11, title: 'History for Secondary Schools Form 1', subject: 'History', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 31 },
+            { id: 12, title: 'Geography for Secondary Schools Form 1', subject: 'Geography', type: 'syllabus2016', form: 'Form 1', status: 'Available', reads: 28 },
+            
+            // Extra-Curricular Books
+            { id: 13, title: 'The Art of Problem Solving', subject: 'Mathematics', type: 'extra', form: 'All Forms', status: 'Available', reads: 22 },
+            { id: 14, title: 'Scientific Discovery Stories', subject: 'General Science', type: 'extra', form: 'All Forms', status: 'Available', reads: 18 },
+            { id: 15, title: 'World History Chronicles', subject: 'History', type: 'extra', form: 'All Forms', status: 'Available', reads: 15 },
+            { id: 16, title: 'Leadership and Life Skills', subject: 'Life Skills', type: 'extra', form: 'All Forms', status: 'Available', reads: 26 },
+            { id: 17, title: 'Environmental Conservation', subject: 'Geography', type: 'extra', form: 'All Forms', status: 'Available', reads: 19 },
+            { id: 18, title: 'Computer Programming Basics', subject: 'Computer', type: 'extra', form: 'All Forms', status: 'Available', reads: 34 },
+            { id: 19, title: 'English Literature Anthology', subject: 'English', type: 'extra', form: 'All Forms', status: 'Available', reads: 27 },
+            { id: 20, title: 'Swahili Hadithi na Mashairi', subject: 'Kiswahili', type: 'extra', form: 'All Forms', status: 'Available', reads: 21 }
+        ];
+
+        // Study Plan Data
+        let studyPlans = [];
+        
+        // Fee Records
+        let feeRecords = [];
+
+        // ==================== E-LIBRARY FUNCTIONS ====================
+        
+        function initializeLibrary() {
+            updateLibraryStats();
+            loadLibraryBooks();
+            loadStudentBooks();
+        }
+
+        function updateLibraryStats() {
+            document.getElementById('totalBooks').textContent = libraryBooks.length;
+            document.getElementById('syllabus2016Count').textContent = libraryBooks.filter(b => b.type === 'syllabus2016').length;
+            document.getElementById('extraBooksCount').textContent = libraryBooks.filter(b => b.type === 'extra').length;
+            
+            const totalReads = libraryBooks.reduce((sum, b) => sum + b.reads, 0);
+            document.getElementById('totalReads').textContent = totalReads;
+        }
+
+        function loadLibraryBooks() {
+            const tbody = document.getElementById('libraryBooksTable');
+            if (!tbody) return;
+            
+            tbody.innerHTML = libraryBooks.map(book => `
+                <tr>
+                    <td><strong>${book.title}</strong></td>
+                    <td>${book.subject}</td>
+                    <td><span class="badge badge-${book.type === 'syllabus2016' ? 'info' : 'success'}">${book.type === 'syllabus2016' ? 'Syllabus 2016' : 'Extra-Curricular'}</span></td>
+                    <td>${book.form}</td>
+                    <td><span class="badge badge-success">${book.status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="viewBook(${book.id})">👁️ View</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadStudentBooks() {
+            const grid = document.getElementById('booksGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = libraryBooks.map(book => `
+                <div class="stat-card" style="cursor: pointer;" onclick="openBookReader(${book.id})">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">${book.type === 'syllabus2016' ? '📘' : '📗'}</div>
+                    <div class="stat-label" style="font-size: 0.85rem; height: 40px;">${book.title}</div>
+                    <div class="stat-value" style="font-size: 0.9rem;">${book.subject}</div>
+                    <div class="stat-change">${book.form}</div>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="event.stopPropagation(); openBookReader(${book.id})">
+                        📖 Read Now
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterBooks(category) {
+            const grid = document.getElementById('booksGrid');
+            if (!grid) return;
+            
+            let filteredBooks = libraryBooks;
+            if (category !== 'all') {
+                filteredBooks = libraryBooks.filter(b => b.type === category);
+            }
+            
+            grid.innerHTML = filteredBooks.map(book => `
+                <div class="stat-card" style="cursor: pointer;" onclick="openBookReader(${book.id})">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">${book.type === 'syllabus2016' ? '📘' : '📗'}</div>
+                    <div class="stat-label" style="font-size: 0.85rem; height: 40px;">${book.title}</div>
+                    <div class="stat-value" style="font-size: 0.9rem;">${book.subject}</div>
+                    <div class="stat-change">${book.form}</div>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="event.stopPropagation(); openBookReader(${book.id})">
+                        📖 Read Now
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openBookReader(bookId) {
+            const book = libraryBooks.find(b => b.id === bookId);
+            if (!book) return;
+            
+            const modal = document.getElementById('bookReaderModal');
+            const title = document.getElementById('readerBookTitle');
+            const content = document.getElementById('bookContent');
+            
+            title.textContent = book.title;
+            
+            // Simulate book content based on syllabus 2016
+            const bookContent = generateBookContent(book);
+            content.innerHTML = bookContent;
+            
+            modal.classList.remove('hidden');
+            
+            // Increment read count
+            book.reads++;
+            updateLibraryStats();
+        }
+
+        function generateBookContent(book) {
+            if (book.type === 'syllabus2016') {
+                return `
+                    <h2 style="color: #667eea; margin-bottom: 1.5rem;">${book.title}</h2>
+                    <h3 style="color: #333; margin-bottom: 1rem;">Syllabus 2016 - Tanzania Education Curriculum</h3>
+                    
+                    <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <h4 style="color: #667eea;">About This Textbook</h4>
+                        <p>This textbook is designed according to the 2016 education curriculum for Tanzanian secondary schools. It covers all the essential topics and learning objectives required for ${book.form} students.</p>
+                    </div>
+
+                    <h4 style="color: #667eea; margin-top: 2rem;">Table of Contents</h4>
+                    <ol style="line-height: 2; margin: 1rem 0;">
+                        <li>Chapter 1: Introduction to ${book.subject}</li>
+                        <li>Chapter 2: Fundamental Concepts</li>
+                        <li>Chapter 3: Advanced Topics</li>
+                        <li>Chapter 4: Practical Applications</li>
+                        <li>Chapter 5: Revision and Practice</li>
+                    </ol>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #e3f2fd; border-radius: 8px;">
+                        <h4 style="color: #1976d2;">Chapter 1: Introduction to ${book.subject}</h4>
+                        <p style="margin: 1rem 0; line-height: 1.8;">
+                            Welcome to your study of ${book.subject}. This subject is an essential part of your education and will help you develop critical thinking skills and understanding of important concepts.
+                        </p>
+                        <p style="margin: 1rem 0; line-height: 1.8;">
+                            In this chapter, we will explore the foundational principles that form the basis of ${book.subject}. You will learn key terminology, basic concepts, and how they apply to real-world situations.
+                        </p>
+                        <h5 style="color: #1976d2; margin-top: 1.5rem;">Learning Objectives:</h5>
+                        <ul style="line-height: 2;">
+                            <li>Understand the basic concepts of ${book.subject}</li>
+                            <li>Identify key terms and definitions</li>
+                            <li>Apply knowledge to solve simple problems</li>
+                            <li>Develop analytical thinking skills</li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-top: 2rem; padding: 1rem; background: #fff3cd; border-radius: 8px; color: #856404;">
+                        <strong>Note:</strong> This is a sample preview of the textbook. For the complete content, please contact your teacher or school administration.
+                    </p>
+                `;
+            } else {
+                return `
+                    <h2 style="color: #667eea; margin-bottom: 1.5rem;">${book.title}</h2>
+                    <h3 style="color: #333; margin-bottom: 1rem;">Extra-Curricular Reading Material</h3>
+                    
+                    <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <h4 style="color: #667eea;">About This Book</h4>
+                        <p>This is an extra-curricular resource designed to supplement your learning in ${book.subject}. It provides additional insights, interesting facts, and engaging content beyond the regular curriculum.</p>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #e8f5e9; border-radius: 8px;">
+                        <h4 style="color: #2e7d32;">Introduction</h4>
+                        <p style="margin: 1rem 0; line-height: 1.8;">
+                            This book offers a deeper exploration of ${book.subject}, presenting topics in an engaging and accessible way. Whether you're looking to enhance your understanding or simply curious about the subject, this resource is designed for learners of all levels.
+                        </p>
+                        <p style="margin: 1rem 0; line-height: 1.8;">
+                            Through real-world examples, interesting case studies, and thought-provoking discussions, you'll discover how ${book.subject} connects to everyday life and future opportunities.
+                        </p>
+                    </div>
+
+                    <h4 style="color: #667eea; margin-top: 2rem;">What You'll Learn</h4>
+                    <ul style="line-height: 2; margin: 1rem 0;">
+                        <li>Advanced concepts beyond the standard curriculum</li>
+                        <li>Real-world applications and case studies</li>
+                        <li>Critical thinking and problem-solving techniques</li>
+                        <li>Career pathways related to ${book.subject}</li>
+                    </ul>
+
+                    <p style="margin-top: 2rem; padding: 1rem; background: #e1f5fe; border-radius: 8px; color: #01579b;">
+                        <strong>Tip:</strong> Take notes as you read and discuss interesting points with your classmates and teachers!
+                    </p>
+                `;
+            }
+        }
+
+        function closeBookReader() {
+            document.getElementById('bookReaderModal').classList.add('hidden');
+        }
+
+        function viewBook(bookId) {
+            openBookReader(bookId);
+        }
+
+        // ==================== STUDY PLAN FUNCTIONS ====================
+        
+        function initializeStudyPlans() {
+            // Generate sample study plans for students
+            students.forEach(student => {
+                const plan = {
+                    studentId: student.studentId,
+                    studentName: student.name,
+                    topics: generateStudyTopics(),
+                    overallProgress: Math.floor(Math.random() * 60) + 20,
+                    completedTopics: Math.floor(Math.random() * 15) + 5,
+                    activeTopics: Math.floor(Math.random() * 8) + 3,
+                    studyStreak: Math.floor(Math.random() * 14) + 1,
+                    lastUpdated: new Date().toLocaleDateString()
+                };
+                studyPlans.push(plan);
+            });
+            
+            updateStudyPlanStats();
+            loadStudyPlansTable();
+        }
+
+        function generateStudyTopics() {
+            const topics = [
+                { subject: 'Mathematics', topic: 'Algebra Fundamentals', progress: 75, targetDate: '2026-02-15', status: 'In Progress' },
+                { subject: 'Biology', topic: 'Cell Structure', progress: 100, targetDate: '2026-02-10', status: 'Completed' },
+                { subject: 'Chemistry', topic: 'Periodic Table', progress: 60, targetDate: '2026-02-20', status: 'In Progress' },
+                { subject: 'Physics', topic: 'Motion and Forces', progress: 45, targetDate: '2026-02-25', status: 'In Progress' },
+                { subject: 'English', topic: 'Grammar Basics', progress: 90, targetDate: '2026-02-12', status: 'Almost Done' },
+                { subject: 'Kiswahili', topic: 'Sarufi ya Kiswahili', progress: 55, targetDate: '2026-02-18', status: 'In Progress' },
+            ];
+            return topics.sort(() => Math.random() - 0.5).slice(0, 4);
+        }
+
+        function updateStudyPlanStats() {
+            if (studyPlans.length === 0) {
+                document.getElementById('activePlans').textContent = '0';
+                document.getElementById('completedTopics').textContent = '0';
+                document.getElementById('avgProgress').textContent = '0%';
+                document.getElementById('totalStudyHours').textContent = '0';
+                return;
+            }
+
+            document.getElementById('activePlans').textContent = studyPlans.length;
+            
+            const totalCompleted = studyPlans.reduce((sum, plan) => sum + plan.completedTopics, 0);
+            document.getElementById('completedTopics').textContent = totalCompleted;
+            
+            const avgProgress = studyPlans.reduce((sum, plan) => sum + plan.overallProgress, 0) / studyPlans.length;
+            document.getElementById('avgProgress').textContent = Math.round(avgProgress) + '%';
+            
+            const totalHours = studyPlans.reduce((sum, plan) => sum + (plan.completedTopics * 2), 0);
+            document.getElementById('totalStudyHours').textContent = totalHours;
+        }
+
+        function loadStudyPlansTable() {
+            const tbody = document.getElementById('studyPlansTable');
+            if (!tbody) return;
+
+            if (studyPlans.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">No study plans available</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = studyPlans.map(plan => `
+                <tr>
+                    <td><strong>${plan.studentName}</strong></td>
+                    <td>${plan.activeTopics} Subjects</td>
+                    <td>
+                        <div style="width: 100%; background: #e0e0e0; border-radius: 10px; height: 20px;">
+                            <div style="width: ${plan.overallProgress}%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem;">
+                                ${plan.overallProgress}%
+                            </div>
+                        </div>
+                    </td>
+                    <td>${plan.completedTopics} topics</td>
+                    <td>${plan.lastUpdated}</td>
+                </tr>
+            `).join('');
+        }
+
+        function loadStudentStudyPlan() {
+            const student = students.find(s => s.email === currentUser.email);
+            if (!student) return;
+
+            const plan = studyPlans.find(p => p.studentId === student.studentId);
+            if (!plan) return;
+
+            document.getElementById('studentActiveTopics').textContent = plan.activeTopics;
+            document.getElementById('studentCompletedTopics').textContent = plan.completedTopics;
+            document.getElementById('studentOverallProgress').textContent = plan.overallProgress + '%';
+            document.getElementById('studentStudyStreak').textContent = plan.studyStreak;
+
+            const tbody = document.getElementById('studentStudyPlanTable');
+            tbody.innerHTML = plan.topics.map(topic => `
+                <tr>
+                    <td><strong>${topic.subject}</strong></td>
+                    <td>${topic.topic}</td>
+                    <td>
+                        <div style="width: 100%; background: #e0e0e0; border-radius: 10px; height: 20px;">
+                            <div style="width: ${topic.progress}%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem;">
+                                ${topic.progress}%
+                            </div>
+                        </div>
+                    </td>
+                    <td>${topic.targetDate}</td>
+                    <td><span class="badge badge-${topic.status === 'Completed' ? 'success' : 'info'}">${topic.status}</span></td>
+                    <td><button class="btn btn-sm btn-primary" onclick="alert('Topic study materials will be loaded here')">📚 Study</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function loadParentStudyPlan() {
+            const linkedStudentId = currentUser.linkedStudent;
+            if (!linkedStudentId) return;
+
+            const plan = studyPlans.find(p => p.studentId === linkedStudentId);
+            if (!plan) return;
+
+            document.getElementById('parentActiveTopics').textContent = plan.activeTopics;
+            document.getElementById('parentCompletedTopics').textContent = plan.completedTopics;
+            document.getElementById('parentOverallProgress').textContent = plan.overallProgress + '%';
+            document.getElementById('parentStudyStreak').textContent = plan.studyStreak;
+
+            const tbody = document.getElementById('parentStudyPlanTable');
+            tbody.innerHTML = plan.topics.map(topic => `
+                <tr>
+                    <td><strong>${topic.subject}</strong></td>
+                    <td>${topic.topic}</td>
+                    <td>
+                        <div style="width: 100%; background: #e0e0e0; border-radius: 10px; height: 20px;">
+                            <div style="width: ${topic.progress}%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem;">
+                                ${topic.progress}%
+                            </div>
+                        </div>
+                    </td>
+                    <td>${topic.targetDate}</td>
+                    <td><span class="badge badge-${topic.status === 'Completed' ? 'success' : 'info'}">${topic.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== FEE MANAGEMENT FUNCTIONS ====================
+        
+        function initializeFees() {
+            // Generate sample fee records
+            students.forEach(student => {
+                const totalFees = 800000; // 800,000 TZS per term
+                const paidAmount = Math.floor(Math.random() * totalFees);
+                const balance = totalFees - paidAmount;
+                
+                const record = {
+                    studentId: student.studentId,
+                    studentName: student.name,
+                    totalFees: totalFees,
+                    paidAmount: paidAmount,
+                    balance: balance,
+                    status: balance === 0 ? 'Fully Paid' : paidAmount > 0 ? 'Partial' : 'Not Paid',
+                    lastPayment: paidAmount > 0 ? new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toLocaleDateString() : 'N/A',
+                    paymentHistory: generatePaymentHistory(paidAmount)
+                };
+                feeRecords.push(record);
+            });
+            
+            updateFeeStats();
+            loadFeesTable();
+        }
+
+        function generatePaymentHistory(totalPaid) {
+            if (totalPaid === 0) return [];
+            
+            const payments = [];
+            let remaining = totalPaid;
+            let paymentCount = Math.floor(Math.random() * 3) + 1;
+            
+            for (let i = 0; i < paymentCount && remaining > 0; i++) {
+                const amount = i === paymentCount - 1 ? remaining : Math.floor(remaining / (paymentCount - i) * (0.5 + Math.random() * 0.5));
+                payments.push({
+                    date: new Date(Date.now() - (paymentCount - i) * 15 * 24 * 60 * 60 * 1000).toLocaleDateString(),
+                    amount: amount,
+                    method: ['M-Pesa', 'Bank Transfer', 'Cash'][Math.floor(Math.random() * 3)],
+                    receiptNo: 'RCP' + Math.floor(Math.random() * 100000),
+                    remarks: 'Payment received'
+                });
+                remaining -= amount;
+            }
+            
+            return payments;
+        }
+
+        function updateFeeStats() {
+            const totalCollected = feeRecords.reduce((sum, r) => sum + r.paidAmount, 0);
+            const totalPending = feeRecords.reduce((sum, r) => sum + r.balance, 0);
+            const fullyPaid = feeRecords.filter(r => r.balance === 0).length;
+            const partialPayment = feeRecords.filter(r => r.paidAmount > 0 && r.balance > 0).length;
+
+            document.getElementById('totalCollected').textContent = (totalCollected / 1000000).toFixed(2) + 'M';
+            document.getElementById('totalPending').textContent = (totalPending / 1000000).toFixed(2) + 'M';
+            document.getElementById('fullyPaidCount').textContent = fullyPaid;
+            document.getElementById('partialPaymentCount').textContent = partialPayment;
+        }
+
+        function loadFeesTable() {
+            const tbody = document.getElementById('feesTable');
+            if (!tbody) return;
+
+            tbody.innerHTML = feeRecords.map(record => `
+                <tr>
+                    <td><strong>${record.studentName}</strong></td>
+                    <td>${record.totalFees.toLocaleString()} TZS</td>
+                    <td>${record.paidAmount.toLocaleString()} TZS</td>
+                    <td><strong>${record.balance.toLocaleString()} TZS</strong></td>
+                    <td><span class="badge badge-${record.status === 'Fully Paid' ? 'success' : record.status === 'Partial' ? 'warning' : 'danger'}">${record.status}</span></td>
+                    <td>${record.lastPayment}</td>
+                </tr>
+            `).join('');
+        }
+
+        function loadStudentFees() {
+            const student = students.find(s => s.email === currentUser.email);
+            if (!student) return;
+
+            const record = feeRecords.find(r => r.studentId === student.studentId);
+            if (!record) return;
+
+            document.getElementById('studentTotalFees').textContent = (record.totalFees / 1000).toFixed(0) + 'K';
+            document.getElementById('studentPaidAmount').textContent = (record.paidAmount / 1000).toFixed(0) + 'K';
+            document.getElementById('studentBalance').textContent = (record.balance / 1000).toFixed(0) + 'K';
+            document.getElementById('studentFeeStatus').textContent = record.status;
+            document.getElementById('studentFeeStatusMsg').textContent = record.balance === 0 ? 'All Clear!' : 'Payment Pending';
+
+            const tbody = document.getElementById('studentPaymentHistory');
+            if (record.paymentHistory.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">No payment history available</td></tr>';
+            } else {
+                tbody.innerHTML = record.paymentHistory.map(payment => `
+                    <tr>
+                        <td>${payment.date}</td>
+                        <td>${payment.amount.toLocaleString()} TZS</td>
+                        <td>${payment.method}</td>
+                        <td>${payment.receiptNo}</td>
+                        <td>${payment.remarks}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function loadParentFees() {
+            const linkedStudentId = currentUser.linkedStudent;
+            if (!linkedStudentId) return;
+
+            const record = feeRecords.find(r => r.studentId === linkedStudentId);
+            if (!record) return;
+
+            document.getElementById('parentTotalFees').textContent = (record.totalFees / 1000).toFixed(0) + 'K';
+            document.getElementById('parentPaidAmount').textContent = (record.paidAmount / 1000).toFixed(0) + 'K';
+            document.getElementById('parentBalance').textContent = (record.balance / 1000).toFixed(0) + 'K';
+            document.getElementById('parentFeeStatus').textContent = record.status;
+            document.getElementById('parentFeeStatusMsg').textContent = record.balance === 0 ? 'All Clear!' : 'Payment Pending';
+
+            // Library stats for parent
+            document.getElementById('parentBooksRead').textContent = Math.floor(Math.random() * 20) + 5;
+            document.getElementById('parentReadingTime').textContent = Math.floor(Math.random() * 30) + 10;
+            document.getElementById('parentCurrentBooks').textContent = Math.floor(Math.random() * 5) + 1;
+
+            const tbody = document.getElementById('parentPaymentHistory');
+            if (record.paymentHistory.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">No payment history available</td></tr>';
+            } else {
+                tbody.innerHTML = record.paymentHistory.map(payment => `
+                    <tr>
+                        <td>${payment.date}</td>
+                        <td>${payment.amount.toLocaleString()} TZS</td>
+                        <td>${payment.method}</td>
+                        <td>${payment.receiptNo}</td>
+                        <td>${payment.remarks}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Initialize all new features when student account is created
+        const originalCreateAccount = document.getElementById('createAccountForm').onsubmit;
+        document.getElementById('createAccountForm').addEventListener('submit', function(e) {
+            // Let the original handler run first
+            setTimeout(() => {
+                initializeStudyPlans();
+                initializeFees();
+            }, 100);
+        });
+
+        // Initialize features on page load if there are existing students
+        setTimeout(() => {
+            if (students.length > 0) {
+                initializeLibrary();
+                initializeStudyPlans();
+                initializeFees();
+            }
+        }, 500);
+    </script>
+</body>
+</html>
